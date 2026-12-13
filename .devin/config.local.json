@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec(rg)",
+      "Exec(true)",
+      "Exec(rustfmt)",
+      "Exec(cargo check)",
+      "Exec(CARGO_TARGET_DIR='C:\\Users\\daniel4ing\\AppData\\Local\\Temp\\piney-target' cargo test)",
+      "Exec(python)",
+      "Exec(py)",
+      "Exec(PYTHONUTF8=1 py)",
+      "Exec(diff)",
+      "Exec(cargo test)",
+      "Exec(CARGO_TARGET_DIR='C:\\Users\\daniel4ing\\AppData\\Local\\Temp\\cairns-target' cargo install)",
+      "Exec(git diff)",
+      "Exec(ls)",
+      "Exec(mkdir)",
+      "Exec(/c/Users/daniel4ing/AppData/Local/Temp/cairns-install/bin/cairns.exe check)",
+      "Exec(/c/Users/daniel4ing/AppData/Local/Temp/cairns-install/bin/cairns.exe new)",
+      "Exec(grep)",
+      "Exec(sed)",
+      "Exec(cargo fmt)",
+      "Exec(CARGO_TARGET_DIR='C:\\Users\\daniel4ing\\AppData\\Local\\Temp\\piney-target' cargo clippy)",
+      "Exec(cargo clippy)",
+      "Exec(find)",
+      "Exec(/c/Users/daniel4ing/AppData/Local/Temp/cairns-install/bin/cairns.exe start)",
+      "Exec(/c/Users/daniel4ing/AppData/Local/Temp/cairns-install/bin/cairns.exe next)",
+      "Exec(dirname)"
+    ]
+  }
+}
