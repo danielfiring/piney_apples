@@ -215,6 +215,13 @@ fn fade(d: F, near: F, far: F, len: F) -> F {
     if ee::lt(d, near) { ONE } else { ee::div(ee::sub(far, d), len) }
 }
 
+/// Not the game's: the visibility distance `d` scaled by the port's draw
+/// distance (exactly the game's own at 1.0).
+fn scaled(d: F) -> F {
+    let k = piney_battle::geom::draw_distance();
+    if k == 1.0 { d } else { (f32::from_bits(d) * k).to_bits() }
+}
+
 impl FieldArea {
     /// [`FieldArea::with_world`] on server 0, not hacked.
     pub fn new(archive: &Arc<Archive>, params: field::Params, field_rand: &mut Rng) -> Result<FieldArea> {
@@ -568,7 +575,7 @@ impl FieldArea {
         if let Some(p) = &mut o.play {
             p.forward(&file);
         }
-        o.alpha = fade(dist, OBJ_NEAR, OBJ_FAR, OBJ_FADE);
+        o.alpha = fade(dist, scaled(OBJ_NEAR), scaled(OBJ_FAR), scaled(OBJ_FADE));
         o.disp = true;
         self.set_hit_matrix(k, pos);
         self.hit_enable(k);
@@ -584,7 +591,7 @@ impl FieldArea {
         let o = &mut self.objects[k];
         o.dist = dist;
         o.disp = true;
-        if !ee::le(dist, OBJ2_FAR) {
+        if !ee::le(dist, scaled(OBJ2_FAR)) {
             o.disp = false;
             // Only a bare clump's hit is taken off here.
             if o.play.is_none() {
@@ -597,7 +604,7 @@ impl FieldArea {
         if let Some(p) = &mut o.play {
             p.forward(&file);
         }
-        o.alpha = fade(dist, OBJ2_NEAR, OBJ2_FAR, OBJ2_FADE);
+        o.alpha = fade(dist, scaled(OBJ2_NEAR), scaled(OBJ2_FAR), scaled(OBJ2_FADE));
         let pos = o.pos;
         self.hit_enable(k);
         self.set_hit_matrix(k, pos);
@@ -736,8 +743,11 @@ impl FieldArea {
         // copy nearest the player (`FIELD_MESH::draw`'s and `FCOVER::Draw`'s
         // `sceVu0UnitMatrix` and `TransMatrix`), culled beyond 8,400 and
         // faded from 6,700 to 7,200 (covers within 7,200).
+        // Not the game's: the port's draw distance moves the culls and
+        // the fade out with it (the window's span is the game's own).
+        let dk = piney_battle::geom::draw_distance();
         let tile_fade = |d: f32| {
-            if d < field::FADE_FROM { 1.0 } else { ((field::COVER_RANGE - d) / 500.0).clamp(0.0, 1.0) }
+            if d < field::FADE_FROM * dk { 1.0 } else { ((field::COVER_RANGE * dk - d) / (500.0 * dk)).clamp(0.0, 1.0) }
         };
         let window = self.window();
         if let Some(model) = self.ground_model {
@@ -748,7 +758,7 @@ impl FieldArea {
                     continue;
                 }
                 let (pos, d) = Self::nearest(t.pos, player);
-                if d > field::TILE_RANGE {
+                if d > field::TILE_RANGE * dk {
                     continue;
                 }
                 let world = piney_data::vu0::to_mat4(&piney_data::vu0::translation(pos));
@@ -774,7 +784,7 @@ impl FieldArea {
                 continue;
             }
             let (pos, d) = Self::nearest(c.pos, player);
-            if d > field::COVER_RANGE {
+            if d > field::COVER_RANGE * dk {
                 continue;
             }
             let world = piney_data::vu0::to_mat4(&piney_data::vu0::translation(pos));
@@ -1074,7 +1084,10 @@ pub fn fog_params(fog: &field::Fog) -> crate::town::FogParams {
 /// softened with distance, not the characters or effects (docs/engine/field.md).
 fn depth_shades() -> Vec<piney_draw::Cmd> {
     use piney_desktop::noiz::Sampling;
-    [(8, 7, 3000.0f32), (7, 6, 6000.0)]
+    // Not the game's: the port's draw distance moves the softening out with
+    // it (exactly the game's depths at 1.0).
+    let k = piney_battle::geom::draw_distance();
+    [(8, 7, 3000.0f32 * k), (7, 6, 6000.0 * k)]
         .into_iter()
         .map(|(tw, th, z)| piney_draw::Cmd::Prim(Sampling::shade_own(tw, th, z.to_bits(), 0x4880_8080).prim()))
         .collect()

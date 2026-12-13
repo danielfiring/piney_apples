@@ -3,7 +3,7 @@ title: Save states, the whole running game kept and put back
 status: partial
 volumes: all
 covers: piney_game::states (Snapshot, Picture, Live, Controls, Config, Slots, Headless, notice), piney_game::states::file (the state file, Here, Refusal, identity), piney_data::keyed (Keyed, KeyedSync, Shared, Static, OfVolume, OwnKey, Wired, Unwritten, write and read), piney_data::pcm (Pcm, Piece, Blocks), piney_game::movie (Playing, At), piney_mpeg::Movie::seek and Decoder::skip_to, piney_stream::subtitle::Table, piney_draw::Colours, Session::view and restore (SessionState, SessionView), piney_audio::Audio::snapshot and restore (AudioState), piney_game::catch_up::CatchUp (the last picture), the state_* settings rows and console lines, --states
-worklog: 649, 650, 651, 654
+worklog: 649, 650, 651, 654, 661, 662
 ---
 
 # Save states, the whole running game kept and put back
@@ -119,8 +119,8 @@ open (`FieldFx`, `MemoryCard`).
 
 **Left out, on purpose**: the port's own parts, which stay the running
 game's: the disc and archive, the card's folder, `--dvd`, the codex and
-the listeners (the journal), the HUD and minimap sizes, `settings.toml`'s
-place, the pause menu's font; the sound's output side (its hold, the launcher's
+the listeners (the journal), the HUD and minimap sizes, the draw distance,
+`settings.toml`'s place, the pause menu's font; the sound's output side (its hold, the launcher's
 screen sounds, the pace). The port has no `_ccMalloc` heap: the game's
 heap history is not modelled anywhere (worklog 648), so there is nothing
 of it to keep. No game state lives in a static or thread-local: the ones

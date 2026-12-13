@@ -66,9 +66,13 @@ pub struct FogParams {
 }
 
 impl FogParams {
-    /// VU1's fog by depth as this `SetFog` leaves `ccDrawEnv`.
+    /// VU1's fog by depth as this `SetFog` leaves `ccDrawEnv`. Not the
+    /// game's: the port's draw distance moves `near` and `far` out with it,
+    /// the rates and the colour the fog's own.
     pub fn depth(&self) -> piney_draw::DepthFog {
-        piney_draw::DepthFog::set_fog(self.near, self.far, self.near_rate, self.far_rate, self.colour)
+        let k = piney_battle::geom::draw_distance();
+        let (near, far) = if k == 1.0 { (self.near, self.far) } else { (self.near * k, self.far * k) };
+        piney_draw::DepthFog::set_fog(near, far, self.near_rate, self.far_rate, self.colour)
     }
 }
 

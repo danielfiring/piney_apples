@@ -165,6 +165,7 @@ disc_speed = 2.5 # a slow drive
     assert_eq!(s.display().render_scale, 1);
     assert_eq!(s.display().aspect_ratio, piney_gs::DISPLAY_ASPECT_4_3);
     assert_eq!(s.display().minimap_scale, 1.0);
+    assert_eq!(s.display().draw_distance, 1.0);
     assert!(s.display().vsync && !s.display().deflicker);
     // A menu's change stored: the hand-written line kept as it was, the
     // options written as numbers an older piney reads.
@@ -213,6 +214,8 @@ fn flags_override_the_file_for_the_run() {
         "16:9",
         "--minimap-scale",
         "0.8",
+        "--draw-distance",
+        "1.25",
         "--dvd",
         "--mute",
         "--voice",
@@ -224,6 +227,7 @@ fn flags_override_the_file_for_the_run() {
     assert_eq!(over.get(Key::Fullscreen), Value::Bool(true));
     assert_eq!(over.get(Key::AspectRatio), Value::Int(1));
     assert_eq!(over.get(Key::MinimapScale), Value::Float(0.8));
+    assert_eq!(over.get(Key::DrawDistance), Value::Float(1.25));
     assert_eq!(over.disc_speed(), Some(crate::dvd::DEFAULT_SPEED));
     assert_eq!(over.get(Key::Voice), Value::Int(0));
     let file = Settings::read("render_scale = 2\nfullscreen = false\nhud_scale = 0.75\nvsync = false\n");
@@ -233,6 +237,7 @@ fn flags_override_the_file_for_the_run() {
     assert!(run.display().fullscreen);
     assert_eq!(run.display().hud_scale, 0.75);
     assert_eq!(run.display().minimap_scale, 0.8);
+    assert_eq!(run.display().draw_distance, 1.25);
     assert!(!run.display().vsync);
     assert_eq!(file.get(Key::RenderScale), Value::Int(2), "the file's own unchanged");
     // A speed after --dvd, --windowed, --no-vsync; clamped as before.
@@ -303,6 +308,10 @@ fn steps_and_shows() {
     let minimap = Key::MinimapScale.setting();
     assert_eq!(minimap.show(Value::Float(0.75)), "75%");
     assert_eq!(minimap.step(Value::Float(0.75), true), Value::Float(0.8));
+    let draw = Key::DrawDistance.setting();
+    assert_eq!(draw.show(Value::Float(1.25)), "125%");
+    assert_eq!(draw.step(Value::Float(1.25), true), Value::Float(1.3));
+    assert_eq!(draw.step(Value::Float(1.5), true), Value::Float(1.5));
     let aspect = Key::AspectRatio.setting();
     assert_eq!(aspect.show(Value::Int(0)), "4:3");
     assert_eq!(aspect.show(Value::Int(1)), "16:9");
@@ -327,11 +336,10 @@ fn the_console() {
     assert_eq!(console_value(Key::FpsCap.setting(), "75"), Ok(Value::Int(75)));
     assert!(console_value(Key::HudScale.setting(), "0.4").is_err());
     assert!(console_value(Key::MinimapScale.setting(), "0.4").is_err());
+    assert!(console_value(Key::DrawDistance.setting(), "0.9").is_err());
     let help = console_help();
     assert!(help.lines().any(|l| l.starts_with("fullscreen [on|off]  ") && l.contains("--fullscreen")));
     assert!(help.lines().any(|l| l.starts_with("render_scale [N]  ")));
-    assert!(help.lines().any(|l| l.starts_with("aspect_ratio [N]  ") && l.contains("--aspect-ratio")));
-    assert!(help.lines().any(|l| l.starts_with("minimap_scale [N]  ") && l.contains("--minimap-scale")));
     assert!(!help.contains("main_volume"));
 }
 

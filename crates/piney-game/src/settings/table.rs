@@ -50,6 +50,7 @@ pub enum Key {
     RenderScale,
     HudScale,
     MinimapScale,
+    DrawDistance,
     Vsync,
     FpsCap,
     Deflicker,
@@ -433,7 +434,7 @@ const fn pad_button(
 }
 
 /// Every setting, grouped by section.
-pub const TABLE: [Setting; 77] = [
+pub const TABLE: [Setting; 78] = [
     Setting::new(
         Key::Fullscreen,
         "fullscreen",
@@ -489,6 +490,17 @@ pub const TABLE: [Setting; 77] = [
         "The map in the corner, smaller toward the screen's top right.",
     )
     .flags(&[Flag::Takes("--minimap-scale", "N")])
+    .live(),
+    Setting::new(
+        Key::DrawDistance,
+        "draw_distance",
+        Section::Display,
+        Float { min: 1.0, max: 1.5, step: 0.05, show: Show::Percent },
+        Value::Float(1.0),
+        "Draw distance",
+        "How far off the people, enemies, objects and land stay drawn, times the game's own; the fog and the distance softening move out with it.",
+    )
+    .flags(&[Flag::Takes("--draw-distance", "N")])
     .live(),
     Setting::new(
         Key::Vsync,

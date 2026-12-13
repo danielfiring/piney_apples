@@ -1028,7 +1028,10 @@ pub fn routine(
         d = add(d, TWO_PI);
     }
     *o.pl_dirc = d;
-    *o.disp_sw = le(*o.pl_dist, geom::k(7000.0));
+    // Not the game's: the draw distance moves the visibility switch out
+    // with the fades (the freeze below is the game's, untouched).
+    let (far, _) = geom::scaled_reach(geom::k(7000.0), 0, geom::k(geom::draw_distance()));
+    *o.disp_sw = le(*o.pl_dist, far);
     if !le(*o.pl_dist, geom::k(10000.0)) {
         *o.freeze_flag = true;
         let keep = o.ent_root != -1 && o.ent_root != 0;

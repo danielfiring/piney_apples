@@ -235,6 +235,30 @@ pub const TOWN_FADE: F = 0x43c8_0000;
 pub const AREA_FAR: F = 0x45da_c000;
 pub const AREA_FADE: F = 0x4416_0000;
 
+/// Not the game's: the port's draw distance multiplier (the settings' Draw
+/// distance), times the game's own visibility distances, as bits. Exactly
+/// 1.0 is the game unchanged.
+static DRAW_DISTANCE: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0x3f80_0000);
+
+/// Not the game's: the draw distance multiplier for the frames after this
+/// one.
+pub fn set_draw_distance(v: f32) {
+    DRAW_DISTANCE.store(v.to_bits(), std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Not the game's: the draw distance multiplier, 1.0 unless the port set
+/// it.
+pub fn draw_distance() -> f32 {
+    f32::from_bits(DRAW_DISTANCE.load(std::sync::atomic::Ordering::Relaxed))
+}
+
+/// Not the game's: a visibility's `far` end and `fade` length scaled by
+/// `k` (the draw distance), the fade keeping its shape. At exactly 1.0 the
+/// game's own numbers, bit for bit.
+pub fn scaled_reach(far: F, fade: F, k: F) -> (F, F) {
+    if k == 0x3f80_0000 { (far, fade) } else { (mul(far, k), mul(fade, k)) }
+}
+
 /// `ccGetCameraTransparency(pos, width, height, far, fade, &hide)` (QUA
 /// main 0x001eefa0) with both points already in the player's frame: toward 0 as the camera comes within 1.25 r of the point (r the
 /// pitch's blend of `width` and `height`, at least 180; `hide` set, unless
@@ -251,6 +275,9 @@ pub fn camera_transparency(
     fade: F,
     hide: &mut bool,
 ) -> F {
+    // Not the game's: the port's draw distance moves the far end and its
+    // fade out with it (the near fade is the camera's closeness, untouched).
+    let (far, fade) = scaled_reach(far, fade, k(draw_distance()));
     let d = vsub(cam_p, pos_p);
     let dist = sqrt_on(volume, dot(d, d));
     let t = div(from_int(8192 - i32::from(deg1)), 0x4600_0000);
@@ -296,6 +323,31 @@ mod tests {
         // RAD2DEG truncates: 2048 comes back as 2047, and DEG2RAD of that
         // as 2046.
         assert_eq!(rad2deg(set_dirc(0, deg2rad(8192), 64)), 2046);
+    }
+
+    /// The draw distance scales a reach's far end and fade together, and
+    /// at exactly 1.0 - the default - the game's own numbers come back
+    /// untouched, bit for bit, so the camera transparency is the game's.
+    #[test]
+    fn the_draw_distance_scales_the_fade_and_leaves_one_point_zero_alone() {
+        assert_eq!(scaled_reach(AREA_FAR, AREA_FADE, k(1.0)), (AREA_FAR, AREA_FADE));
+        let (far, fade) = scaled_reach(AREA_FAR, AREA_FADE, k(1.5));
+        assert_eq!(far, k(7000.0 * 1.5));
+        assert_eq!(fade, k(600.0 * 1.5));
+        // Through the funnel at 1.0: full out to 7000, 0 past 7600, the
+        // game's own fade between.
+        set_draw_distance(1.0);
+        let at = |dist: f32, far: F, fade: F| {
+            let mut hide = false;
+            camera_transparency(Volume::Inf, [0; 4], [k(dist), 0, 0, ONE], 0, 0, 0, far, fade, &mut hide)
+        };
+        assert_eq!(at(6000.0, AREA_FAR, AREA_FADE), ONE);
+        assert_eq!(at(8000.0, AREA_FAR, AREA_FADE), 0);
+        // At 1.5 the same point is still inside the far end.
+        set_draw_distance(1.5);
+        assert_eq!(at(8000.0, AREA_FAR, AREA_FADE), ONE);
+        assert_eq!(at(12000.0, AREA_FAR, AREA_FADE), 0);
+        set_draw_distance(1.0);
     }
 
     #[test]

@@ -105,7 +105,11 @@ impl EntryObj {
         p[3] = ONE;
         self.pl_dist = ee::sqrtf_on(volume, ee::dot(p, p));
         self.pl_dirc = pi_limit(ee::add(0x3fc9_0fdb, ee::atan2f(p[1], p[0])));
-        self.disp_sw = ee::le(self.pl_dist, DISP_DIST);
+        // Not the game's: the draw distance moves the visibility switch out
+        // with the fades (the freeze below is the game's, untouched).
+        let (far, _) =
+            piney_battle::geom::scaled_reach(DISP_DIST, 0, piney_battle::geom::k(piney_battle::geom::draw_distance()));
+        self.disp_sw = ee::le(self.pl_dist, far);
         if ee::le(self.pl_dist, FREEZE_DIST) {
             self.freeze = false;
             if !self.cmnd_flag {

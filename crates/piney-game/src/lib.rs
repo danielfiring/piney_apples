@@ -272,6 +272,7 @@ impl App {
                     self.ring.clear();
                     self.mode.set_hud_scale(self.screen.hud_scale);
                     self.mode.set_minimap_scale(self.screen.minimap_scale);
+                    piney_battle::geom::set_draw_distance(self.screen.draw_distance);
                     self.apply_rules();
                     self.listen();
                     format!("story {n}")
@@ -340,6 +341,7 @@ impl App {
             }
             Key::HudScale => self.mode.set_hud_scale(self.screen.hud_scale),
             Key::MinimapScale => self.mode.set_minimap_scale(self.screen.minimap_scale),
+            Key::DrawDistance => piney_battle::geom::set_draw_distance(self.screen.draw_distance),
             Key::NoCheese | Key::OldWorlds => self.apply_rules(),
             Key::FastForwardMode | Key::FastForwardSpeed | Key::FastForwardKey | Key::FastForwardButton => {
                 self.fast.set_config(fast::Config::of(&self.run));
@@ -533,6 +535,7 @@ impl App {
         self.mode = booted.mode;
         self.mode.set_hud_scale(self.screen.hud_scale);
         self.mode.set_minimap_scale(self.screen.minimap_scale);
+        piney_battle::geom::set_draw_distance(self.screen.draw_distance);
         self.apply_rules();
         self.listen();
         self.iso = path;
@@ -2065,6 +2068,7 @@ pub fn run(args: impl IntoIterator<Item = String>) -> ExitCode {
         gs.set_scale(display.render_scale);
         mode.set_hud_scale(display.hud_scale);
         mode.set_minimap_scale(display.minimap_scale);
+        piney_battle::geom::set_draw_distance(display.draw_distance);
         mode.set_rules(&run.rules(&rule_lines));
         let mut pad = Pad::default();
         let mut replay = replay;
@@ -2409,6 +2413,7 @@ pub fn run(args: impl IntoIterator<Item = String>) -> ExitCode {
     };
     app.mode.set_hud_scale(app.screen.hud_scale);
     app.mode.set_minimap_scale(app.screen.minimap_scale);
+    piney_battle::geom::set_draw_distance(app.screen.draw_distance);
     app.apply_rules();
     app.listen();
     // The console's lines typed, kept between runs in the build's folder.
