@@ -273,6 +273,7 @@ impl App {
                     self.mode.set_hud_scale(self.screen.hud_scale);
                     self.mode.set_minimap_scale(self.screen.minimap_scale);
                     piney_battle::geom::set_draw_distance(self.screen.draw_distance);
+                    apply_wide_scale(self.screen.aspect_ratio);
                     self.apply_rules();
                     self.listen();
                     format!("story {n}")
@@ -342,6 +343,7 @@ impl App {
             Key::HudScale => self.mode.set_hud_scale(self.screen.hud_scale),
             Key::MinimapScale => self.mode.set_minimap_scale(self.screen.minimap_scale),
             Key::DrawDistance => piney_battle::geom::set_draw_distance(self.screen.draw_distance),
+            Key::AspectRatio => apply_wide_scale(self.screen.aspect_ratio),
             Key::NoCheese | Key::OldWorlds => self.apply_rules(),
             Key::FastForwardMode | Key::FastForwardSpeed | Key::FastForwardKey | Key::FastForwardButton => {
                 self.fast.set_config(fast::Config::of(&self.run));
@@ -536,6 +538,7 @@ impl App {
         self.mode.set_hud_scale(self.screen.hud_scale);
         self.mode.set_minimap_scale(self.screen.minimap_scale);
         piney_battle::geom::set_draw_distance(self.screen.draw_distance);
+        apply_wide_scale(self.screen.aspect_ratio);
         self.apply_rules();
         self.listen();
         self.iso = path;
@@ -1683,6 +1686,14 @@ fn log_header(pads: &piney_controls::Pads) -> String {
     format!("{}\n{}", launcher::version(), pads.describe())
 }
 
+/// Not the game's: the widescreen scale for a display aspect - the world
+/// camera's x tightened by 4:3 over the ratio, so at 16:9 the world renders
+/// a wider view into the same frame and the window's stretch undoes the
+/// squeeze; at 4:3 exactly 1.0, the game unchanged.
+fn apply_wide_scale(aspect: f32) {
+    piney_desktop::camera::set_wide_scale(piney_gs::DISPLAY_ASPECT_4_3 / aspect);
+}
+
 pub fn run(args: impl IntoIterator<Item = String>) -> ExitCode {
     logging::init();
     println!("{}", launcher::version());
@@ -2069,6 +2080,7 @@ pub fn run(args: impl IntoIterator<Item = String>) -> ExitCode {
         mode.set_hud_scale(display.hud_scale);
         mode.set_minimap_scale(display.minimap_scale);
         piney_battle::geom::set_draw_distance(display.draw_distance);
+        apply_wide_scale(display.aspect_ratio);
         mode.set_rules(&run.rules(&rule_lines));
         let mut pad = Pad::default();
         let mut replay = replay;
@@ -2414,6 +2426,7 @@ pub fn run(args: impl IntoIterator<Item = String>) -> ExitCode {
     app.mode.set_hud_scale(app.screen.hud_scale);
     app.mode.set_minimap_scale(app.screen.minimap_scale);
     piney_battle::geom::set_draw_distance(app.screen.draw_distance);
+    apply_wide_scale(app.screen.aspect_ratio);
     app.apply_rules();
     app.listen();
     // The console's lines typed, kept between runs in the build's folder.
