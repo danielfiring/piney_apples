@@ -8,7 +8,7 @@ starting with .hack//Infection. One file per entry under
 Code says what; the worklog says *how we found out* and *why it is that way*.
 The [reference](docs/README.md) says what is true now.
 
-664 entries: audio 53, battle 175, build 41, content 6, decomp 42, disc 6, engine 65, format 18, iop 3, render 142, save 31, script 66, test 295, tooling 76, ui 137, video 20, volumes 123, world 205. 204 entries still have open questions - [listed below](#still-open).
+665 entries: audio 53, battle 175, build 41, content 6, decomp 42, disc 6, engine 65, format 18, iop 3, render 142, save 31, script 66, test 295, tooling 76, ui 138, video 20, volumes 123, world 205. 205 entries still have open questions - [listed below](#still-open).
 
 | # | Entry | Date | Area |
 | ---: | --- | --- | --- |
@@ -676,9 +676,11 @@ The [reference](docs/README.md) says what is true now.
 | 662 | [A draw distance for the port - every fade pushed out together](worklog/0662-a-draw-distance-for-the-port-every-fade-pushed-out-together.md) | 2026-12-13 | render, ui, test |
 | 663 | [A branch for the port's own settings - the zip-overlay cycle ends](worklog/0663-a-branch-for-the-port-s-own-settings-the-zip-overlay-cycle.md) | 2026-12-13 | tooling |
 | 664 | [True widescreen - the world renders wider, the frame stretch undoes it](worklog/0664-true-widescreen-the-world-renders-wider-the-frame-stretch.md) | 2026-12-19 | render |
+| 665 | [The picture shape's three ways - stretch kept beside the widescreen](worklog/0665-the-picture-shape-s-three-ways-stretch-kept-beside-the.md) | 2026-12-19 | ui |
 
 ## Still open
 
+- [665. The picture shape's three ways - stretch kept beside the widescreen](worklog/0665-the-picture-shape-s-three-ways-stretch-kept-beside-the.md) - nothing new - #664's question of how the wider view reads in play stands.
 - [664. True widescreen - the world renders wider, the frame stretch undoes it](worklog/0664-true-widescreen-the-world-renders-wider-the-frame-stretch.md) - how it looks in play - in particular whether the sky and mountain layers cover the wider angles in the open fields...
 - [663. A branch for the port's own settings - the zip-overlay cycle ends](worklog/0663-a-branch-for-the-port-s-own-settings-the-zip-overlay-cycle.md) - how the first real upstream update rebases in practice - the features are compact, but the settings table is exactly...
 - [662. A draw distance for the port - every fade pushed out together](worklog/0662-a-draw-distance-for-the-port-every-fade-pushed-out-together.md) - how the scaled distances read in actual play - in particular whether the frozen-enemy band between the old and new...
