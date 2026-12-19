@@ -29,6 +29,22 @@ pub const MINIMAP: u8 = 0;
 pub const ARROW: u8 = 1;
 pub const KANJI: u8 = 2;
 
+/// Not the game's: how much ground the rotating map's window covers, the
+/// draw distance (`crates/piney-battle/src/geom.rs`): positions toward the
+/// map's centre divide by it so what the wider visibility shows stays on
+/// the map, and the heights' quads shrink to match. At exactly 1.0 the
+/// game's own arithmetic, bit for bit.
+fn coverage() -> f32 {
+    piney_battle::geom::draw_distance()
+}
+
+/// `v` in the map's pixels, scaled toward the centre by the coverage, the
+/// unscaled sprite offset `off` subtracted after. At coverage 1.0 the same
+/// value as the game's integer arithmetic.
+fn scaled(v: i32, coverage: f32, off: i32) -> F {
+    k(v as f32 / coverage - off as f32)
+}
+
 /// `alpharate$3075`: 0.7.
 pub const ALPHA_RATE: F = 0x3f33_3333;
 /// `Generate`'s height scale, 0.1240234375.
@@ -320,10 +336,11 @@ impl FieldMap {
             }
             return;
         }
+        let cov = coverage();
         for (wu, wv, xi, yi) in [(0, 0, 0, 0), (640, 0, 1, 0), (0, 640, 0, 1), (640, 640, 1, 1)] {
-            s.cell(wu, wv, 40, 40, k(160.0), k(160.0));
-            s.dx = ee::from_int(g.xpos[xi] - g.subx);
-            s.dy = ee::from_int(g.ypos[yi] - g.suby);
+            s.cell(wu, wv, 40, 40, k(160.0 / cov), k(160.0 / cov));
+            s.dx = scaled(g.xpos[xi] - g.subx, cov, 0);
+            s.dy = scaled(g.ypos[yi] - g.suby, cov, 0);
             s.cx = 0;
             s.cy = 0;
             if (wu, wv) == (0, 0) {
@@ -339,8 +356,9 @@ impl FieldMap {
         s.cell(icon.x << 4, icon.y << 4, icon.w, icon.h, ee::from_int(icon.w), ee::from_int(icon.h));
         s.set_alpha(ee::to_int(ee::mul(k(64.0), ALPHA_RATE)));
         let (xb, yb) = g.at(o.mx, o.my);
-        s.dx = ee::from_int(xb - g.subx - icon.ofsx);
-        s.dy = ee::from_int(yb - g.suby - icon.ofsy);
+        let cov = coverage();
+        s.dx = scaled(xb - g.subx, cov, icon.ofsx);
+        s.dy = scaled(yb - g.suby, cov, icon.ofsy);
         s.cx = 0;
         s.cy = 0;
         s.make_packet(0, 1);
@@ -387,8 +405,9 @@ impl FieldMap {
             return;
         }
         let (xb, yb) = g.at(lake.mx, lake.my);
-        s.dx = ee::from_int(xb - g.subx - 9);
-        s.dy = ee::from_int(yb - g.suby - 9);
+        let cov = coverage();
+        s.dx = scaled(xb - g.subx, cov, 9);
+        s.dy = scaled(yb - g.suby, cov, 9);
         s.cx = 0;
         s.cy = 0;
         s.make_packet(0, 1);
@@ -428,8 +447,9 @@ impl FieldMap {
                 }
             } else {
                 let (xb, yb) = g.at(c.mx, c.my);
-                s.dx = ee::from_int(xb - g.subx - 8);
-                s.dy = ee::from_int(yb - g.suby - 8);
+                let cov = coverage();
+                s.dx = scaled(xb - g.subx, cov, 8);
+                s.dy = scaled(yb - g.suby, cov, 8);
                 s.cx = 0;
                 s.cy = 0;
                 s.set_alpha(alpha(c));
@@ -473,16 +493,17 @@ impl FieldMap {
             return;
         }
         let (xb, yb) = g.at(self.dungeon[0], self.dungeon[1]);
+        let cov = coverage();
         let (sy, sx) = (yb - g.suby, xb - g.subx);
-        s.dx = ee::from_int(sx - fp.ofsx);
-        s.dy = ee::from_int(sy - fp.ofsy);
+        s.dx = scaled(sx, cov, fp.ofsx);
+        s.dy = scaled(sy, cov, fp.ofsy);
         s.cx = 0;
         s.cy = 0;
         s.set_alpha(128);
         s.make_packet(0, 1);
         arrow(s);
-        s.dx = ee::from_int(sx - fp.ofsx + 3);
-        s.dy = ee::from_int(sy - fp.ofsy - 8);
+        s.dx = scaled(sx, cov, fp.ofsx - 3);
+        s.dy = scaled(sy, cov, fp.ofsy + 8);
         s.cx = 0;
         s.cy = 0;
         s.set_alpha(128);
@@ -555,5 +576,19 @@ mod tests {
         assert_eq!(height_texel(k(100.0)), 128 + 12);
         // Past 127 the char wraps.
         assert_eq!(height_texel(k(1100.0)), (136i32 as u8 as i8 as i32 + 128) as u8);
+    }
+
+    #[test]
+    fn coverage_one_is_the_games_own_arithmetic() {
+        // At exactly 1.0 the scaled positions are the game's integers, bit
+        // for bit.
+        for v in [-240, -80, 0, 37, 80, 240, 159] {
+            for off in [0, 3, 8, 9] {
+                assert_eq!(scaled(v, 1.0, off), ee::from_int(v - off), "v {v} off {off}");
+            }
+        }
+        // Wider coverage pulls positions toward the centre.
+        assert_eq!(scaled(120, 1.5, 0), k(80.0));
+        assert_eq!(scaled(-120, 1.5, 0), k(-80.0));
     }
 }
