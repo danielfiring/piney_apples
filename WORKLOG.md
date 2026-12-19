@@ -8,7 +8,7 @@ starting with .hack//Infection. One file per entry under
 Code says what; the worklog says *how we found out* and *why it is that way*.
 The [reference](docs/README.md) says what is true now.
 
-668 entries: audio 53, battle 175, build 41, content 6, decomp 42, disc 6, engine 65, format 18, iop 3, render 144, save 31, script 66, test 296, tooling 76, ui 140, video 20, volumes 123, world 206. 207 entries still have open questions - [listed below](#still-open).
+669 entries: audio 53, battle 175, build 41, content 6, decomp 42, disc 6, engine 65, format 18, iop 3, render 144, save 31, script 66, test 296, tooling 76, ui 141, video 20, volumes 123, world 206. 207 entries still have open questions - [listed below](#still-open).
 
 | # | Entry | Date | Area |
 | ---: | --- | --- | --- |
@@ -680,6 +680,7 @@ The [reference](docs/README.md) says what is true now.
 | 666 | [Widescreen is the world's - the desktop and the videos stretch whole](worklog/0666-widescreen-is-the-world-s-the-desktop-and-the-videos.md) | 2026-12-19 | render |
 | 667 | [The minimap's window covers what the draw distance shows](worklog/0667-the-minimap-s-window-covers-what-the-draw-distance-shows.md) | 2026-12-19 | render, ui, test |
 | 668 | [The field map's missing yellow portals were the Fairy's Orb doing its job](worklog/0668-the-field-map-s-missing-yellow-portals-were-the-fairy-s-orb-doing-its-job.md) | 2026-12-20 | ui, world |
+| 669 | [Carried equipment upgrades name red, the upgrade_indicator setting](worklog/0669-carried-equipment-upgrades-name-red-the-upgrade-indicator-setting.md) | 2026-12-20 | ui |
 
 ## Still open
 
