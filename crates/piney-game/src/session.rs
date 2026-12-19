@@ -119,6 +119,9 @@ pub struct Session {
     /// Not the game's: the minimap's size ([`Mode::set_minimap_scale`]),
     /// handed to the area every frame.
     minimap_scale: f32,
+    /// Not the game's: equipment tier upgrades marked red in the menus
+    /// ([`Mode::set_upgrade_indicator`]), handed to the field UI every frame.
+    upgrade_indicator: bool,
     /// Not the game's: the rules' switches and settings ([`Mode::set_rules`]),
     /// handed to the stage's save state every frame.
     rules: piney_rules::Config,
@@ -269,6 +272,7 @@ impl Session {
             codex: None,
             hud_scale: 1.0,
             minimap_scale: 1.0,
+            upgrade_indicator: false,
             rules: piney_rules::Config::default(),
             sys_frames: 0,
             logos_played: 0,
@@ -1302,6 +1306,7 @@ impl Session {
         match &mut self.stage {
             Stage::Area(a) => {
                 a.ui_mut().hud_scale = self.hud_scale;
+                a.ui_mut().upgrade_indicator = self.upgrade_indicator;
                 a.set_minimap_scale(self.minimap_scale);
                 a.set_sys_frames(self.sys_frames);
             }
@@ -1813,6 +1818,7 @@ impl Session {
             codex: _,
             hud_scale: _,
             minimap_scale: _,
+            upgrade_indicator: _,
             rules: _,
             sys_frames,
             logos_played,
@@ -1931,6 +1937,10 @@ impl Mode for Session {
 
     fn set_minimap_scale(&mut self, k: f32) {
         self.minimap_scale = k;
+    }
+
+    fn set_upgrade_indicator(&mut self, on: bool) {
+        self.upgrade_indicator = on;
     }
 
     fn set_rules(&mut self, config: &piney_rules::Config) {

@@ -361,7 +361,14 @@ pub fn item_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
         let name = x.texts.items.item_name(i32::from(it.cat), i32::from(it.id));
         str_cat(&mut buf, &name, 16);
         if m.menu == 5 {
-            let c = if item_greyed(x, it) { 0 } else { 7 };
+            // Not the game's (`upgrade_indicator`): equipment a tier above
+            // what a party member wears in its slot names red (colour 18).
+            let greyed = item_greyed(x, it);
+            let upgrade = !greyed
+                && x.upgrade_indicator
+                && (0..=9).contains(&i32::from(it.cat))
+                && crate::menus::equip::upgrade_for_party(x, i32::from(it.cat), i32::from(it.id));
+            let c = if greyed { 0 } else if upgrade { 18 } else { 7 };
             m.setting[kanji].set_colour(c);
             m.item_icon.set_colour(c);
             m.font.set_colour(c);

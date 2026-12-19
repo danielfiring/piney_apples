@@ -350,6 +350,58 @@ pub fn equipment_num(x: &Ctx, id: i32, cat: i32) -> i32 {
     slot(cat).map_or(-1, |s| i32::from(spc_i16(x, id, SPC_EQUIPMENT + 2 * s)))
 }
 
+/// Not the game's: whether equipment `(cat, item)` is a tier upgrade for
+/// member `id` - the job may wear the category at its level (the weapon's
+/// its own category alone, the armour anyone's, each up to the job's
+/// level), and the level is above the worn piece's, anything above none
+/// worn. The `upgrade_indicator` setting's comparison, a tier's fact only:
+/// whether the piece is worth the swap is the player's to read.
+pub fn upgrade_for(x: &Ctx, id: i32, cat: i32, item: i32) -> bool {
+    if item < 0 {
+        return false;
+    }
+    let raw = &x.texts.pers.equip_raw;
+    let job = i32::from(spc_i16(x, id, SPC_JOB));
+    let (wcat, max) = job_weapon(job);
+    let wearable = match cat {
+        0..=5 => cat == wcat,
+        6..=9 => true,
+        _ => false,
+    };
+    if !wearable {
+        return false;
+    }
+    let level = i32::from(raw.level(cat, item));
+    if level > i32::from(max) {
+        return false;
+    }
+    let worn = equipment_num(x, id, cat);
+    let worn_level = if worn < 0 { -1 } else { i32::from(raw.level(cat, worn)) };
+    level > worn_level
+}
+
+/// Not the game's: whether `(cat, item)` is a tier upgrade for anyone in
+/// the party, the player included.
+pub fn upgrade_for_party(x: &Ctx, cat: i32, item: i32) -> bool {
+    x.world.party.iter().flatten().any(|c| upgrade_for(x, i32::from(c.id), cat, item))
+        || x.world.player().is_some_and(|p| upgrade_for(x, i32::from(p.id), cat, item))
+}
+
+/// Not the game's: the categories the player's own carried items hold a
+/// tier upgrade for member `id` in, as a bitmask (bit 0-5 the weapon
+/// categories, 6-9 head, body, arm, leg).
+pub fn upgrades_carried(x: &Ctx, id: i32) -> u32 {
+    let pc = x.world.player().map_or(0, |c| c.id.max(0) as usize).min(17);
+    let mut bits = 0;
+    for k in 0..items::ITEMS {
+        let it = items::save_item(x.save, pc, k);
+        if it.cat >= 0 && upgrade_for(x, id, i32::from(it.cat), i32::from(it.id)) {
+            bits |= 1u32 << i32::from(it.cat);
+        }
+    }
+    bits
+}
+
 /// The page's category, the piece worn and the candidates.
 #[derive(Clone, serde::Serialize, serde::Deserialize)]
 struct Page {

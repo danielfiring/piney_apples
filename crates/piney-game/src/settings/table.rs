@@ -95,6 +95,7 @@ pub enum Key {
     DataDrainMovie,
     TownMap,
     DiscSpeed,
+    UpgradeIndicator,
     NoCheese,
     OldWorlds,
     KeyUp,
@@ -434,7 +435,7 @@ const fn pad_button(
 }
 
 /// Every setting, grouped by section.
-pub const TABLE: [Setting; 78] = [
+pub const TABLE: [Setting; 79] = [
     Setting::new(
         Key::Fullscreen,
         "fullscreen",
@@ -934,6 +935,18 @@ pub const TABLE: [Setting; 78] = [
         "Instant, or the loading screens stay up as long as a PS2 disc at that speed took.",
     )
     .flags(&[Flag::Optional("--dvd", "SPEED", DVD), Flag::Optional("--cdrom", "SPEED", DVD)]),
+    // Not the game's: equipment a tier above the party's own marked red.
+    Setting::new(
+        Key::UpgradeIndicator,
+        "upgrade_indicator",
+        Section::Gameplay,
+        Switch,
+        OFF,
+        "Upgrade hints",
+        "Equipment in the item list a level above what a party member wears in its slot, and that they may wear, names red; on a member's status, a piece red when the player carries such an upgrade for it. Off plays as the PS2 game did.",
+    )
+    .flags(&[Flag::Set("--upgrade-indicator", ON)])
+    .live(),
     // Not the game's: the bundled rules' switches (docs/port/rules.md):
     // Dungeons remember (docs/port/no-cheese.md) and Old Worlds.
     Setting::new(

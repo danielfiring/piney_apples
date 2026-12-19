@@ -312,6 +312,11 @@ pub struct FieldUi {
     /// Not the game's: the HUD drawn this size (0.5 to 1; 1 is the game's),
     /// each part shrunk toward its own corner ([`spr::Anchor`]).
     pub hud_scale: f32,
+    /// Not the game's: equipment a level above what a party member wears
+    /// in its slot, and wearable by them, names red in the item list, and a
+    /// piece on a member's status red when the player carries such an
+    /// upgrade for it (the `upgrade_indicator` setting; off is the game's).
+    pub upgrade_indicator: bool,
     texts: Texts,
     textures: Textures,
     fonts: Fonts,
@@ -356,6 +361,7 @@ impl FieldUi {
         FieldUi {
             ctrl,
             hud_scale: 1.0,
+            upgrade_indicator: false,
             texts,
             textures,
             fonts,
@@ -461,6 +467,7 @@ impl FieldUi {
             req: &mut self.requests,
             count,
             frame_rate: FRAME_RATE,
+            upgrade_indicator: self.upgrade_indicator,
             target: world.target.clone(),
             target_prev: world.target_prev.clone(),
         };
@@ -626,6 +633,7 @@ impl FieldUi {
             req: &mut self.requests,
             count,
             frame_rate: FRAME_RATE,
+            upgrade_indicator: self.upgrade_indicator,
             target,
             target_prev,
         };
@@ -853,6 +861,7 @@ impl FieldUi {
             req: &mut self.requests,
             count: 0,
             frame_rate: FRAME_RATE,
+            upgrade_indicator: self.upgrade_indicator,
             target: world.target.clone(),
             target_prev: world.target_prev.clone(),
         };

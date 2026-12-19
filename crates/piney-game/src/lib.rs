@@ -272,6 +272,7 @@ impl App {
                     self.ring.clear();
                     self.mode.set_hud_scale(self.screen.hud_scale);
                     self.mode.set_minimap_scale(self.screen.minimap_scale);
+                    self.mode.set_upgrade_indicator(self.run.get(Key::UpgradeIndicator).as_bool());
                     piney_battle::geom::set_draw_distance(self.screen.draw_distance);
                     apply_wide_scale(&self.screen);
                     self.apply_rules();
@@ -342,6 +343,9 @@ impl App {
             }
             Key::HudScale => self.mode.set_hud_scale(self.screen.hud_scale),
             Key::MinimapScale => self.mode.set_minimap_scale(self.screen.minimap_scale),
+            Key::UpgradeIndicator => {
+                self.mode.set_upgrade_indicator(self.run.get(Key::UpgradeIndicator).as_bool())
+            }
             Key::DrawDistance => piney_battle::geom::set_draw_distance(self.screen.draw_distance),
             Key::AspectRatio => apply_wide_scale(&self.screen),
             Key::NoCheese | Key::OldWorlds => self.apply_rules(),
@@ -537,6 +541,7 @@ impl App {
         self.mode = booted.mode;
         self.mode.set_hud_scale(self.screen.hud_scale);
         self.mode.set_minimap_scale(self.screen.minimap_scale);
+        self.mode.set_upgrade_indicator(self.run.get(Key::UpgradeIndicator).as_bool());
         piney_battle::geom::set_draw_distance(self.screen.draw_distance);
         apply_wide_scale(&self.screen);
         self.apply_rules();
@@ -2081,6 +2086,7 @@ pub fn run(args: impl IntoIterator<Item = String>) -> ExitCode {
         gs.set_scale(display.render_scale);
         mode.set_hud_scale(display.hud_scale);
         mode.set_minimap_scale(display.minimap_scale);
+        mode.set_upgrade_indicator(run.get(Key::UpgradeIndicator).as_bool());
         piney_battle::geom::set_draw_distance(display.draw_distance);
         apply_wide_scale(&display);
         mode.set_rules(&run.rules(&rule_lines));
@@ -2427,6 +2433,7 @@ pub fn run(args: impl IntoIterator<Item = String>) -> ExitCode {
     };
     app.mode.set_hud_scale(app.screen.hud_scale);
     app.mode.set_minimap_scale(app.screen.minimap_scale);
+    app.mode.set_upgrade_indicator(app.run.get(Key::UpgradeIndicator).as_bool());
     piney_battle::geom::set_draw_distance(app.screen.draw_distance);
     apply_wide_scale(&app.screen);
     app.apply_rules();
