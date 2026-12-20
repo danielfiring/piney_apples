@@ -362,7 +362,8 @@ pub fn item_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
         str_cat(&mut buf, &name, 16);
         if m.menu == 5 {
             // Not the game's (`upgrade_indicator`): equipment a step above
-            // what a party member wears in its slot names red (colour 18).
+            // what a party member wears in its slot names in the up-colour
+            // (20), the one colour for "better" everywhere.
             let greyed = item_greyed(x, it);
             let upgrade = !greyed
                 && x.upgrade_indicator
@@ -371,7 +372,7 @@ pub fn item_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
             let c = if greyed {
                 0
             } else if upgrade {
-                18
+                20
             } else {
                 7
             };
