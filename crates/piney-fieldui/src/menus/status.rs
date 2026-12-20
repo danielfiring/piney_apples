@@ -391,14 +391,22 @@ pub fn status_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
     k6.dx = 50.0;
     k6.dy = 162.0;
     k6.make_packet(0);
-    // Not the game's (`upgrade_indicator`): a piece names in the
-    // parameters' up-colour (20) when the player's carried items hold an
-    // upgrade for its slot - the one colour for "better" everywhere.
+    // Not the game's (`upgrade_indicator`): a piece names the down-colour
+    // (23) when the player's carried items hold an upgrade for its slot -
+    // "there is better", the worn piece the worse of the comparison - and
+    // the up-colour (20) when it is the best owned, the equipment page's
+    // colours read the same way round (green the better, red the worse).
     let upgrades = if x.upgrade_indicator { crate::menus::equip::upgrades_carried(x, id) } else { 0 };
     let (wcat, _) = crate::menus::equip::job_weapon(job);
     for k in 0..5 {
         let cat = if k == 0 { wcat } else { k + 5 };
-        k6.set_colour(if upgrades >> cat & 1 != 0 { 20 } else { 7 });
+        k6.set_colour(if !x.upgrade_indicator {
+            7
+        } else if upgrades >> cat & 1 != 0 {
+            23
+        } else {
+            20
+        });
         k6.set_alpha(a);
         k6.dx = 66.0;
         k6.dy = from_int(k * 17 + 180);
