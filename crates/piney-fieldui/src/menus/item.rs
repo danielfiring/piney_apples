@@ -368,7 +368,13 @@ pub fn item_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
                 && x.upgrade_indicator
                 && (0..=9).contains(&i32::from(it.cat))
                 && crate::menus::equip::upgrade_for_party(x, i32::from(it.cat), i32::from(it.id));
-            let c = if greyed { 0 } else if upgrade { 18 } else { 7 };
+            let c = if greyed {
+                0
+            } else if upgrade {
+                18
+            } else {
+                7
+            };
             m.setting[kanji].set_colour(c);
             m.item_icon.set_colour(c);
             m.font.set_colour(c);

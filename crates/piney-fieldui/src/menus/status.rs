@@ -393,8 +393,7 @@ pub fn status_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
     k6.make_packet(0);
     // Not the game's (`upgrade_indicator`): a piece names red (colour 18)
     // when the player's carried items hold a tier upgrade for its slot.
-    let upgrades =
-        if x.upgrade_indicator { crate::menus::equip::upgrades_carried(x, id) } else { 0 };
+    let upgrades = if x.upgrade_indicator { crate::menus::equip::upgrades_carried(x, id) } else { 0 };
     let (wcat, _) = crate::menus::equip::job_weapon(job);
     for k in 0..5 {
         let cat = if k == 0 { wcat } else { k + 5 };
