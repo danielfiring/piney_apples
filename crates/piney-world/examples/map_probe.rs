@@ -187,6 +187,7 @@ fn main() {
                     event_area: n(7) as i32,
                     fountain: n(8) != 0,
                     circles: &mut circles,
+                    reveal: false,
                 };
                 let o = m.draw(&mut inp, &mut statics.pulses.world);
                 let m = fmap.as_ref().unwrap();
