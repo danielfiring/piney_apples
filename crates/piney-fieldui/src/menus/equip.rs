@@ -353,13 +353,16 @@ pub fn equipment_num(x: &Ctx, id: i32, cat: i32) -> i32 {
 /// Not the game's: whether equipment `(cat, item)` is an upgrade for
 /// member `id` - the job may wear the category at its weight class (the
 /// weapon's its own category alone, the armour anyone's, each up to the
-/// job's class), and the piece is the dearer of the two, anything above
+/// job's class), and the piece tiers the higher of the two, anything above
 /// none worn. The `upgrade_indicator` setting's comparison, the game's own
 /// power ordering (the party's AI calls a weapon better when it is dearer):
 /// equipment has no item level in its data - the rows' `level` (+0x38) is
 /// the armour's weight class 1-3 (unused, 0, on weapons), so within a
-/// class and across them the price is the ordering there is. Whether the
-/// piece is worth the swap is the player's to read.
+/// class and across them the price is the ordering there is. The prices
+/// quantize it coarsely, though - six blades cost the one 12900 while
+/// their attack runs 240 to 270 - and the rows rise inside a band, so a
+/// tie breaks for the later row. Whether the piece is worth the swap is
+/// the player's to read.
 pub fn upgrade_for(x: &Ctx, id: i32, cat: i32, item: i32) -> bool {
     if item < 0 {
         return false;
@@ -379,8 +382,18 @@ pub fn upgrade_for(x: &Ctx, id: i32, cat: i32, item: i32) -> bool {
         return false;
     }
     let worn = equipment_num(x, id, cat);
-    let worn_price = if worn < 0 { -1 } else { raw.price(cat, worn) };
-    raw.price(cat, item) > worn_price
+    if worn < 0 {
+        return true;
+    }
+    tier_cmp(raw, cat, item, worn).is_gt()
+}
+
+/// Not the game's: the tier ordering's comparison of two pieces in the
+/// one category - the dearer the higher, a price tie the later row: a
+/// band's rows are the progression's order inside it, the stats rising
+/// where the price stands still.
+fn tier_cmp(raw: &EquipRaw, cat: i32, a: i32, b: i32) -> std::cmp::Ordering {
+    (raw.price(cat, a), a).cmp(&(raw.price(cat, b), b))
 }
 
 /// Not the game's: whether `(cat, item)` is a tier upgrade for anyone in
@@ -880,12 +893,20 @@ pub fn equipment_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
         }
         // Not the game's (`upgrade_indicator`): the candidate in the
         // parameters' own comparison colours (`ccGetParamColor` below the
-        // list) - 20 when dearer than the worn piece, 23 when cheaper.
+        // list) - 20 when the tier above the worn piece, 23 when below,
+        // anything a 20 above none worn.
         if x.upgrade_indicator {
             let raw = &x.texts.pers.equip_raw;
-            let worn_price = if p.worn < 0 { -1 } else { raw.price(p.cat, p.worn) };
-            let price = raw.price(p.cat, item);
-            m.kanji.set_colour(if price > worn_price { 20 } else if price < worn_price { 23 } else { 7 });
+            let colour = if p.worn < 0 {
+                20
+            } else {
+                match tier_cmp(raw, p.cat, item, p.worn) {
+                    std::cmp::Ordering::Greater => 20,
+                    std::cmp::Ordering::Less => 23,
+                    std::cmp::Ordering::Equal => 7,
+                }
+            };
+            m.kanji.set_colour(colour);
         }
         m.kanji.dx = 66.0;
         m.kanji.dy = from_int(y + 106);
