@@ -8,7 +8,7 @@ starting with .hack//Infection. One file per entry under
 Code says what; the worklog says *how we found out* and *why it is that way*.
 The [reference](docs/README.md) says what is true now.
 
-670 entries: audio 53, battle 175, build 41, content 6, decomp 42, disc 6, engine 65, format 18, iop 3, render 144, save 31, script 66, test 297, tooling 76, ui 142, video 20, volumes 123, world 207. 208 entries still have open questions - [listed below](#still-open).
+671 entries: audio 53, battle 176, build 41, content 6, decomp 42, disc 6, engine 65, format 18, iop 3, render 144, save 31, script 66, test 297, tooling 76, ui 143, video 20, volumes 123, world 207. 209 entries still have open questions - [listed below](#still-open).
 
 | # | Entry | Date | Area |
 | ---: | --- | --- | --- |
@@ -679,14 +679,16 @@ The [reference](docs/README.md) says what is true now.
 | 665 | [The picture shape's three ways - stretch kept beside the widescreen](worklog/0665-the-picture-shape-s-three-ways-stretch-kept-beside-the.md) | 2026-12-19 | ui |
 | 666 | [Widescreen is the world's - the desktop and the videos stretch whole](worklog/0666-widescreen-is-the-world-s-the-desktop-and-the-videos.md) | 2026-12-19 | render |
 | 667 | [The minimap's window covers what the draw distance shows](worklog/0667-the-minimap-s-window-covers-what-the-draw-distance-shows.md) | 2026-12-19 | render, ui, test |
-| 668 | [The field map's missing yellow portals were the Fairy's Orb doing its job](worklog/0668-the-field-map-s-missing-yellow-portals-were-the-fairy-s-orb-doing-its-job.md) | 2026-12-20 | ui, world |
-| 669 | [Carried equipment upgrades name red, the upgrade_indicator setting](worklog/0669-carried-equipment-upgrades-name-red-the-upgrade-indicator-setting.md) | 2026-12-20 | ui |
+| 668 | [The field map's missing yellow portals were the Fairy's Orb doing its job](worklog/0668-the-field-map-s-missing-yellow-portals-were-the-fairy-s-orb.md) | 2026-12-20 | ui, world |
+| 669 | [Carried equipment upgrades name red, the upgrade_indicator setting](worklog/0669-carried-equipment-upgrades-name-red-the-upgrade-indicator.md) | 2026-12-20 | ui |
 | 670 | [Portals shown - a passive rule, and the orb made optional](worklog/0670-portals-shown-a-passive-rule-and-the-orb-made-optional.md) | 2026-12-20 | ui, world, test |
+| 671 | [The upgrade indicator's ordering - price, then the row inside a band](worklog/0671-the-upgrade-indicator-s-ordering-price-then-the-row-inside.md) | 2026-12-21 | ui, battle |
 
 ## Still open
 
-- [670. Portals shown - a passive rule, and the orb made optional](worklog/0670-portals-shown-a-passive-rule-and-the-orb-made-optional.md) - how the always-shown dots read in play against #667's coverage scaling, and whether upstream takes the passive-rule shape...
-- [667. The minimap's window covers what the draw distance shows](worklog/0667-the-minimap-s-window-covers-what-the-draw-distance-shows.md) - the visual read of it in play - whether the blurrier terrain at wider coverage and the unchanged-size dots sit well together...
+- [671. The upgrade indicator's ordering - price, then the row inside a band](worklog/0671-the-upgrade-indicator-s-ordering-price-then-the-row-inside.md) - whether the tie-break's rare-row cases mislead in play (the goblin pieces tie cheap progression rows and sit late in...
+- [670. Portals shown - a passive rule, and the orb made optional](worklog/0670-portals-shown-a-passive-rule-and-the-orb-made-optional.md) - how the always-shown dots read in play against #667's coverage scaling - both new map behaviors at once, each verified...
+- [667. The minimap's window covers what the draw distance shows](worklog/0667-the-minimap-s-window-covers-what-the-draw-distance-shows.md) - the visual read of it in play - whether the blurrier terrain at wider coverage and the unchanged-size dots sit well...
 - [666. Widescreen is the world's - the desktop and the videos stretch whole](worklog/0666-widescreen-is-the-world-s-the-desktop-and-the-videos.md) - whether the sky and mountain layers cover the wider angles in the open fields, and whether any in-world event framing...
 - [665. The picture shape's three ways - stretch kept beside the widescreen](worklog/0665-the-picture-shape-s-three-ways-stretch-kept-beside-the.md) - nothing new - #664's question of how the wider view reads in play stands.
 - [664. True widescreen - the world renders wider, the frame stretch undoes it](worklog/0664-true-widescreen-the-world-renders-wider-the-frame-stretch.md) - how it looks in play - in particular whether the sky and mountain layers cover the wider angles in the open fields...
