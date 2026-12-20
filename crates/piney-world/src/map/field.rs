@@ -110,6 +110,10 @@ pub struct Input<'a> {
     /// `ccCheckFountain()`.
     pub fountain: bool,
     pub circles: &'a mut [Circle],
+    /// Not the game's: the "Portals shown" rule's switch - the portals
+    /// draw as if `ShowMap` had run. With it false the draw is the
+    /// game's own, bit for bit.
+    pub reveal: bool,
 }
 
 /// `WORLD`'s map.
@@ -292,7 +296,7 @@ impl FieldMap {
         if inp.fountain {
             self.lake(&g);
         }
-        if self.map_flag {
+        if self.map_flag || inp.reveal {
             self.circles(&g, inp.circles);
         }
         let [minimap, arrow] = &mut self.spr;

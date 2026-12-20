@@ -2,8 +2,8 @@
 title: Rule hooks, the port's rules that may change play
 status: solid
 volumes: all
-covers: piney_rules (Rule, Manifest, Setting, Value, Config, Cx, register, all, find), piney_rules::hook (Hook, HookKind, DungeonKey, Thing, Placed, Fresh, Statue, Object, DungeonEntered, StatueOpened, RoomLeft, DungeonLeft, GameStarted, DesktopEntered, MailSent, MailRead, MailReplied), piney_rules::action (Action, Breakable, Order), piney_rules::book (Book, State, Json, Legacy), piney_rules::mail (PORT_SLOTS, MailText, Reply, MailId, PortMail, deliver, mark_read), piney_rules::sidecar (Side, write, read, restamp, legacy), piney_rules::bundled (dungeons_remember, old_worlds), piney_event::Host::rules, piney_world::rules, World::rules_entries and rules_leave, Combat::start_entries (the DungeonEntered hook), Mailer port mails and its MailRead and MailReplied hooks, content::port_mail, SaveSys read_rules, the old_worlds_mail and no_cheese_dungeons rows, settings.toml rule. lines, the console's rule and rules, the pad log's rule lines
-worklog: 658
+covers: piney_rules (Rule, Manifest, Setting, Value, Config, Cx, register, all, find), piney_rules::hook (Hook, HookKind, DungeonKey, Thing, Placed, Fresh, Statue, Object, DungeonEntered, StatueOpened, RoomLeft, DungeonLeft, GameStarted, DesktopEntered, MailSent, MailRead, MailReplied), piney_rules::action (Action, Breakable, Order), piney_rules::book (Book, State, Json, Legacy), piney_rules::mail (PORT_SLOTS, MailText, Reply, MailId, PortMail, deliver, mark_read), piney_rules::sidecar (Side, write, read, restamp, legacy), piney_rules::bundled (dungeons_remember, old_worlds, portals_shown), piney_event::Host::rules, piney_world::rules, World::rules_entries and rules_leave, Combat::start_entries (the DungeonEntered hook), Mailer port mails and its MailRead and MailReplied hooks, content::port_mail, SaveSys read_rules, the old_worlds_mail, no_cheese_dungeons and portals_shown rows, settings.toml rule. lines, the console's rule and rules, the pad log's rule lines
+worklog: 658, 670
 ---
 
 # Rule hooks
@@ -12,7 +12,8 @@ Not the game's. A **rule** is a piece of the port that may change play:
 hooks at fixed points of the game hand it plain data, it answers with
 actions, and the port keeps its state for it. `crates/piney-rules`. Two
 rules are bundled: **Dungeons remember** ([no-cheese.md](no-cheese.md),
-off by default) and **Old Worlds** (Helba's mail, on by default). A rule
+off by default), **Old Worlds** (Helba's mail, on by default) and
+**Portals shown** (off by default). A rule
 is written in Rust today; the interface is shaped so that a WASM module
 or a script can stand behind it later: views and state in, state and
 actions out, nothing shared.
@@ -185,8 +186,8 @@ holds (`Legacy::unclaimed`), and Old Worlds claims 511.
 
 - **A bundled rule's Settings row**: Dungeons remember is Gameplay's
   `no_cheese_dungeons` (off), Old Worlds is `old_worlds_mail` ("Helba's
-  mail", on). Both live. `piney_game::settings::RULE_ROWS` maps rows to
-  ids.
+  mail", on), Portals shown is `portals_shown` (off). All live.
+  `piney_game::settings::RULE_ROWS` maps rows to ids.
 - **Any rule**: `settings.toml` lines `rule.ID = on|off` and
   `rule.ID.SETTING = VALUE` (read, and written back as they were), and
   the console's `rule ID on|off`, `rule ID SETTING VALUE` (for the run)
@@ -211,7 +212,12 @@ holds (`Legacy::unclaimed`), and Old Worlds claims 511.
 
 `bundled/dungeons_remember.rs` is the model of a stateful dungeon rule,
 `bundled/old_worlds.rs` of a mail rule; `session::tests::rules` has a toy
-rule that removes every box.
+rule that removes every box. `bundled/portals_shown.rs` is the model of a
+**passive** rule: one with no hooks and no state, whose switch the game
+code reads at the decision point itself (`World::map_entries` hands it to
+the field map, which draws its portals as if `ShowMap` had run). The
+shape fits what an event cannot say - not something done at a moment, but
+a standing answer to a question the game asks every frame.
 
 ## For a host outside Rust
 

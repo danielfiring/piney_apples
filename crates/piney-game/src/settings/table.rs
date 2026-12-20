@@ -98,6 +98,7 @@ pub enum Key {
     UpgradeIndicator,
     NoCheese,
     OldWorlds,
+    PortalsShown,
     KeyUp,
     KeyDown,
     KeyLeft,
@@ -435,7 +436,7 @@ const fn pad_button(
 }
 
 /// Every setting, grouped by section.
-pub const TABLE: [Setting; 79] = [
+pub const TABLE: [Setting; 80] = [
     Setting::new(
         Key::Fullscreen,
         "fullscreen",
@@ -968,6 +969,17 @@ pub const TABLE: [Setting; 79] = [
         "Helba's mail",
         "A new game gets one more mail, from Helba, about this port (Old Worlds). Off, no mail of the port's arrives; one already in the box stays.",
     )
+    .live(),
+    Setting::new(
+        Key::PortalsShown,
+        "portals_shown",
+        Section::Gameplay,
+        Switch,
+        OFF,
+        "Portals shown",
+        "A field's map shows its magic portals without a Fairy's Orb spent on the area. Off plays as the PS2 game did, the orb's reveal the mechanic it shipped with.",
+    )
+    .flags(&[Flag::Set("--portals-shown", ON)])
     .live(),
     key(Key::KeyUp, "key_up", "D-pad up", "Also moves the cursor in menus."),
     key(Key::KeyDown, "key_down", "D-pad down", "Also moves the cursor in menus."),

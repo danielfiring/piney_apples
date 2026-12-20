@@ -258,4 +258,16 @@ mod tests {
         assert_eq!(Config::line("old_worlds", false), "rule old_worlds off");
         assert!(c.describe().lines().any(|l| l.starts_with("dungeons_remember on")));
     }
+
+    #[test]
+    fn portals_shown_is_a_passive_switch() {
+        let m = &bundled::portals_shown::MANIFEST;
+        assert!(all().iter().any(|r| r.manifest().id == m.id), "registered");
+        assert!(m.hooks.is_empty() && m.settings.is_empty() && !m.carries, "passive");
+        let mut c = Config::default();
+        assert!(!c.is_on(m), "off by default");
+        c.apply_line("rule portals_shown on").unwrap();
+        assert!(c.is_on(m));
+        assert!(!Config::none_on().is_on(m), "the PS2's game");
+    }
 }

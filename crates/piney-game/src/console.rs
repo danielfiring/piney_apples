@@ -719,6 +719,7 @@ mod tests {
                 "old_worlds_mail",
                 "pad_log",
                 "pads",
+                "portals_shown",
                 "render_scale",
                 "rewind",
                 "rewind_button",

@@ -343,12 +343,10 @@ impl App {
             }
             Key::HudScale => self.mode.set_hud_scale(self.screen.hud_scale),
             Key::MinimapScale => self.mode.set_minimap_scale(self.screen.minimap_scale),
-            Key::UpgradeIndicator => {
-                self.mode.set_upgrade_indicator(self.run.get(Key::UpgradeIndicator).as_bool())
-            }
+            Key::UpgradeIndicator => self.mode.set_upgrade_indicator(self.run.get(Key::UpgradeIndicator).as_bool()),
             Key::DrawDistance => piney_battle::geom::set_draw_distance(self.screen.draw_distance),
             Key::AspectRatio => apply_wide_scale(&self.screen),
-            Key::NoCheese | Key::OldWorlds => self.apply_rules(),
+            Key::NoCheese | Key::OldWorlds | Key::PortalsShown => self.apply_rules(),
             Key::FastForwardMode | Key::FastForwardSpeed | Key::FastForwardKey | Key::FastForwardButton => {
                 self.fast.set_config(fast::Config::of(&self.run));
             }

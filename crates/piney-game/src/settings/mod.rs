@@ -39,9 +39,10 @@ fn entry(line: &str) -> Option<(&str, &str)> {
 }
 
 /// The bundled rules' Settings rows: each row is its rule's switch.
-pub const RULE_ROWS: [(Key, &str); 2] = [
+pub const RULE_ROWS: [(Key, &str); 3] = [
     (Key::NoCheese, piney_rules::bundled::dungeons_remember::ID),
     (Key::OldWorlds, piney_rules::bundled::old_worlds::ID),
+    (Key::PortalsShown, piney_rules::bundled::portals_shown::ID),
 ];
 
 /// The `rule.ID = on|off` and `rule.ID.SETTING = VALUE` lines of a

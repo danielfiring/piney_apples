@@ -2264,6 +2264,9 @@ impl World {
             });
         }
         e.event_hold = self.camera.puppet_show;
+        // Not the game's: the "Portals shown" rule's switch, read each
+        // frame so the Settings row acts live.
+        e.reveal = self.carry.state.rules.config().is_on(&piney_rules::bundled::portals_shown::MANIFEST);
         e
     }
 

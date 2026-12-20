@@ -254,6 +254,11 @@ pub struct Entries {
     pub event_hold: bool,
     /// The Flag Race's riders on a town's map (`DrawMap`'s race marks).
     pub racers: Option<[Option<town::Racer>; 3]>,
+    /// Not the game's: the "Portals shown" rule's switch this frame - the
+    /// field map draws its portals as if `ShowMap` had run, orb or not
+    /// (docs/port/rules.md).
+    #[serde(default)]
+    pub reveal: bool,
 }
 
 /// `WORLD_MAN::ShowMap`'s field case: `WORLD::ShowMap` (gcmn 0x005ad990,
@@ -291,6 +296,7 @@ pub(crate) fn field_minimap(fa: &mut crate::field::area::FieldArea, f: &mut crat
             event_area: f.scene.field.max(0),
             fountain: f.ents.fountain,
             circles: &mut f.ents.circles,
+            reveal: f.ents.reveal,
         };
         st.last = map.draw(&mut inp, &mut f.statics.pulses.world);
     }
