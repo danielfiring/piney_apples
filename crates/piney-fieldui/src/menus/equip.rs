@@ -878,6 +878,15 @@ pub fn equipment_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
         if l.index == 1 && n == i32::from(l.select) - i32::from(l.dy) {
             m.cursor.disp(&mut m.win, 40.0, from_int(y + 106), 10, i32::from(l.select) + 100, a, 3, fr);
         }
+        // Not the game's (`upgrade_indicator`): the candidate in the
+        // parameters' own comparison colours (`ccGetParamColor` below the
+        // list) - 20 when dearer than the worn piece, 23 when cheaper.
+        if x.upgrade_indicator {
+            let raw = &x.texts.pers.equip_raw;
+            let worn_price = if p.worn < 0 { -1 } else { raw.price(p.cat, p.worn) };
+            let price = raw.price(p.cat, item);
+            m.kanji.set_colour(if price > worn_price { 20 } else if price < worn_price { 23 } else { 7 });
+        }
         m.kanji.dx = 66.0;
         m.kanji.dy = from_int(y + 106);
         m.kanji.make_packet(n);
