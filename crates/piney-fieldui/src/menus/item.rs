@@ -361,7 +361,7 @@ pub fn item_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
         let name = x.texts.items.item_name(i32::from(it.cat), i32::from(it.id));
         str_cat(&mut buf, &name, 16);
         if m.menu == 5 {
-            // Not the game's (`upgrade_indicator`): equipment a tier above
+            // Not the game's (`upgrade_indicator`): equipment a step above
             // what a party member wears in its slot names red (colour 18).
             let greyed = item_greyed(x, it);
             let upgrade = !greyed

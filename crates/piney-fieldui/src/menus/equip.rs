@@ -350,12 +350,16 @@ pub fn equipment_num(x: &Ctx, id: i32, cat: i32) -> i32 {
     slot(cat).map_or(-1, |s| i32::from(spc_i16(x, id, SPC_EQUIPMENT + 2 * s)))
 }
 
-/// Not the game's: whether equipment `(cat, item)` is a tier upgrade for
-/// member `id` - the job may wear the category at its level (the weapon's
-/// its own category alone, the armour anyone's, each up to the job's
-/// level), and the level is above the worn piece's, anything above none
-/// worn. The `upgrade_indicator` setting's comparison, a tier's fact only:
-/// whether the piece is worth the swap is the player's to read.
+/// Not the game's: whether equipment `(cat, item)` is an upgrade for
+/// member `id` - the job may wear the category at its weight class (the
+/// weapon's its own category alone, the armour anyone's, each up to the
+/// job's class), and the piece is the dearer of the two, anything above
+/// none worn. The `upgrade_indicator` setting's comparison, the game's own
+/// power ordering (the party's AI calls a weapon better when it is dearer):
+/// equipment has no item level in its data - the rows' `level` (+0x38) is
+/// the armour's weight class 1-3 (unused, 0, on weapons), so within a
+/// class and across them the price is the ordering there is. Whether the
+/// piece is worth the swap is the player's to read.
 pub fn upgrade_for(x: &Ctx, id: i32, cat: i32, item: i32) -> bool {
     if item < 0 {
         return false;
@@ -371,13 +375,12 @@ pub fn upgrade_for(x: &Ctx, id: i32, cat: i32, item: i32) -> bool {
     if !wearable {
         return false;
     }
-    let level = i32::from(raw.level(cat, item));
-    if level > i32::from(max) {
+    if i32::from(raw.level(cat, item)) > i32::from(max) {
         return false;
     }
     let worn = equipment_num(x, id, cat);
-    let worn_level = if worn < 0 { -1 } else { i32::from(raw.level(cat, worn)) };
-    level > worn_level
+    let worn_price = if worn < 0 { -1 } else { raw.price(cat, worn) };
+    raw.price(cat, item) > worn_price
 }
 
 /// Not the game's: whether `(cat, item)` is a tier upgrade for anyone in

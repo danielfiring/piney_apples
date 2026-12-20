@@ -282,7 +282,7 @@ pub trait Mode {
     /// toward the screen's top right.
     fn set_minimap_scale(&mut self, _k: f32) {}
 
-    /// Not the game's: equipment a tier above the party's own marked red
+    /// Not the game's: equipment a step above the party's own marked red
     /// in the menus (`piney_fieldui::FieldUi::upgrade_indicator`).
     fn set_upgrade_indicator(&mut self, _on: bool) {}
 
