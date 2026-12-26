@@ -8,7 +8,7 @@ starting with .hack//Infection. One file per entry under
 Code says what; the worklog says *how we found out* and *why it is that way*.
 The [reference](docs/README.md) says what is true now.
 
-771 entries: audio 59, battle 203, build 81, content 11, decomp 48, disc 10, engine 89, format 22, iop 4, render 167, save 38, script 77, test 329, tooling 94, ui 164, video 21, volumes 168, world 228. 221 entries still have open questions - [listed below](#still-open).
+773 entries: audio 59, battle 203, build 81, content 11, decomp 48, disc 10, engine 91, format 22, iop 4, render 167, save 38, script 77, test 329, tooling 94, ui 164, video 21, volumes 168, world 228. 221 entries still have open questions - [listed below](#still-open).
 
 | # | Entry | Date | Area |
 | ---: | --- | --- | --- |
@@ -783,6 +783,8 @@ The [reference](docs/README.md) says what is true now.
 | 769 | [the draw distance to 300 %, stopped portals and boxes drawn too](worklog/0769-the-draw-distance-to-300-stopped-portals-and-boxes-drawn-too.md) | 2026-12-25 | render, engine, world |
 | 770 | [A picture drawn larger than its window is averaged down](worklog/0770-a-picture-drawn-larger-than-its-window-is-averaged-down.md) | 2026-12-25 | render, engine, format |
 | 771 | [Smooth far textures, from the smaller copies the game never reads](worklog/0771-smooth-far-textures-from-the-smaller-copies-the-game-never.md) | 2026-12-26 | render, format, tooling |
+| 772 | [the arc complete, everything upstream](worklog/0772-the-arc-complete-everything-upstream.md) | 2026-12-26 | engine |
+| 773 | [the arc complete, everything upstream](worklog/0773-the-arc-complete-everything-upstream.md) | 2026-12-26 | engine |
 
 ## Still open
 
