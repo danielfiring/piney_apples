@@ -8,7 +8,7 @@ starting with .hack//Infection. One file per entry under
 Code says what; the worklog says *how we found out* and *why it is that way*.
 The [reference](docs/README.md) says what is true now.
 
-788 entries: audio 62, battle 207, build 81, content 13, decomp 48, disc 10, engine 93, format 22, iop 4, render 173, save 38, script 79, test 331, tooling 102, ui 171, video 21, volumes 168, world 233. 228 entries still have open questions - [listed below](#still-open).
+789 entries: audio 62, battle 207, build 81, content 13, decomp 48, disc 10, engine 94, format 22, iop 4, render 173, save 38, script 79, test 331, tooling 102, ui 171, video 21, volumes 168, world 233. 228 entries still have open questions - [listed below](#still-open).
 
 | # | Entry | Date | Area |
 | ---: | --- | --- | --- |
@@ -800,6 +800,7 @@ The [reference](docs/README.md) says what is true now.
 | 786 | [Sounds in a mod: music and voices of its own in the game's place](worklog/0786-sounds-in-a-mod-music-and-voices-of-its-own-in-the-game-s.md) | 2026-12-26 | audio, tooling |
 | 787 | [Text in a mod: the game's words in a player's own](worklog/0787-text-in-a-mod-the-game-s-words-in-a-player-s-own.md) | 2026-12-26 | script, ui, tooling |
 | 788 | [A published PCSX2 pack, and what it showed the converter](worklog/0788-a-published-pcsx2-pack-and-what-it-showed-the-converter.md) | 2026-12-26 | render, tooling |
+| 789 | [The arc complete, everything upstream](worklog/0789-the-arc-complete-everything-upstream.md) | 2026-12-26 | engine |
 
 ## Still open
 
