@@ -464,7 +464,9 @@ fn the_minimap_takes_a_share_of_the_hud() {
 }
 
 /// Only the wide shape takes more of the scene, as much as the window has
-/// room for; the stretched one is the presenter's alone.
+/// room for; the stretched one is the presenter's alone. Not upstream's:
+/// the fork's Wide is pulled to fill too, so the desktop and the movies
+/// fill the window (the widened World is the window's shape already).
 #[test]
 fn the_picture_s_shape() {
     use piney_render::Shape::{Kept, Stretched};
@@ -474,8 +476,8 @@ fn the_picture_s_shape() {
     };
     assert_eq!(of("", (1920, 1080)), (0, Kept));
     assert_eq!(of("picture_shape = 1\n", (1920, 1080)), (0, Stretched));
-    assert_eq!(of("picture_shape = 2\n", (1920, 1080)), (85, Kept));
-    assert_eq!(of("picture_shape = 2\n", (1280, 960)), (0, Kept));
+    assert_eq!(of("picture_shape = 2\n", (1920, 1080)), (85, Stretched));
+    assert_eq!(of("picture_shape = 2\n", (1280, 960)), (0, Stretched));
 }
 
 /// Japan's Vol. 1 has no byte for the voice, the towns' map, the movies' text
