@@ -136,11 +136,15 @@ impl Display {
         }
     }
 
-    /// How the picture is laid on the window.
+    /// How the picture is laid on the window. Not upstream's: in the fork's
+    /// Wide the picture is pulled to fill as the Stretched shape's is, so the
+    /// desktop, the mail and the movies fill the window as the port's own
+    /// widescreen had them (the widened World is the window's shape already,
+    /// so it is unchanged).
     pub fn fit(&self) -> piney_render::Shape {
         match self.shape {
-            PictureShape::Stretched => piney_render::Shape::Stretched,
-            PictureShape::Original | PictureShape::Wide => piney_render::Shape::Kept,
+            PictureShape::Stretched | PictureShape::Wide => piney_render::Shape::Stretched,
+            PictureShape::Original => piney_render::Shape::Kept,
         }
     }
 }
