@@ -1078,6 +1078,12 @@ fn panels(m: &mut MenuCtrl, x: &mut Ctx) {
     m.name_pr.set_alpha(pa);
     font_type(&mut m.font, 2);
     let mut beeped = false;
+    // Not the game's, nor upstream's: the fork centres the strip the
+    // members fill - one panel whole, two divided, three as the game has
+    // them - the margin left of the first the width the rest would take.
+    let members = x.world.party.iter().filter(|p| p.is_some()).count() as i32;
+    let strip_x = (512 - 170 * members) / 2;
+    let mut slot = 0;
     for i in 0..3usize {
         let Some(c) = x.world.party[i].clone() else { continue };
         let mut fcol: u32 = 0x8080_8080;
@@ -1108,11 +1114,12 @@ fn panels(m: &mut MenuCtrl, x: &mut Ctx) {
         }
         let fl = m.panel_flash[i] as usize;
         let flash = if fl != 0 { x.texts.panel_flash.get(fl).copied().unwrap_or(0) } else { 0 };
-        let px = from_int(170 * i as i32);
+        let px = from_int(strip_x + 170 * slot);
+        slot += 1;
         let py = from_int(shake + 352);
         face_panel(m, x, &c, FacePanel { x: px, y: py, a: pa, cnum: i, fcol, fcol2: flash });
         let iy = PARTY_ICONS_Y + shake;
-        crate::panel::condition_icons(m, &c, from_int(170 * i as i32 + 12), from_int(iy), pa);
+        crate::panel::condition_icons(m, &c, add(px, from_int(12)), from_int(iy), pa);
     }
 }
 
