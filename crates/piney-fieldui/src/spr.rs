@@ -131,6 +131,10 @@ impl Anchor {
     pub const TOP_LEFT: Anchor = Anchor { x: Some(0.0), y: Some(0.0) };
     pub const TOP_RIGHT: Anchor = Anchor { x: Some(512.0), y: Some(0.0) };
     pub const BOTTOM_LEFT: Anchor = Anchor { x: Some(0.0), y: Some(448.0) };
+    /// Not upstream's: the fork's party panels keep the wide picture's
+    /// middle rather than its left corner (x 256 is no side, so the wide
+    /// picture's nudge leaves them be).
+    pub const BOTTOM_CENTRE: Anchor = Anchor { x: Some(256.0), y: Some(448.0) };
     /// A band across the top: its height alone.
     pub const TOP_BAND: Anchor = Anchor { x: None, y: Some(0.0) };
     pub const CENTRE: Anchor = Anchor { x: Some(256.0), y: Some(224.0) };

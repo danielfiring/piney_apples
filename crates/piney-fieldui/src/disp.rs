@@ -270,7 +270,7 @@ pub fn disp(m: &mut MenuCtrl, x: &mut Ctx) {
         set_anchor(m, if m.alpha == 0 { Anchor::TOP_LEFT } else { Anchor::NONE });
         target_window(m, x, t);
     }
-    set_anchor(m, Anchor::BOTTOM_LEFT);
+    set_anchor(m, Anchor::BOTTOM_CENTRE);
     panels(m, x);
     set_anchor(m, Anchor::NONE);
     if !x.world.game_over {
