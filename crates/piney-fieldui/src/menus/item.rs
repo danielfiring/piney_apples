@@ -460,7 +460,11 @@ pub fn item_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
             let f = &mut m.faces[slot];
             f.set_rgb_u32(0x8080_8080);
             f.set_alpha(m.kanji_alpha);
-            f.dx = if m.menu == 51 { 262.0 + 20.0 * k as f32 } else { 232.0 + 12.0 * k as f32 };
+            f.dx = if m.menu == 51 {
+                262.0 + 20.0 * k as f32
+            } else {
+                258.0 - 12.0 * (ups.len() - 1 - k) as f32
+            };
             f.dy = from_int(y) + 1.0;
             f.su = 96;
             f.sv = 96;
