@@ -109,6 +109,15 @@ impl By {
     }
 }
 
+/// Not upstream's: which of `wearers` the piece is better for, by the
+/// rule's own measure (`by_stats` is its `by` setting). The field menus
+/// draw those members' faces beside the piece; measuring here, where the
+/// colours are measured, the faces and the colours can never disagree.
+pub fn upgrades_for(by_stats: bool, wearers: &[Wearer], item: &Item) -> Vec<i32> {
+    let by = if by_stats { By::Stats } else { By::Level };
+    wearers.iter().filter(|who| by.better(who, item)).map(|who| who.member).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

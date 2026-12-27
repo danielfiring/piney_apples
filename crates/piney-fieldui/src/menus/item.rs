@@ -450,6 +450,24 @@ pub fn item_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
             m.font.dx = 235.0;
             make_num(&mut m.font, 2, i32::from(it.num));
         }
+        // Not the game's, nor upstream's: the faces of the members the
+        // piece is an upgrade for, small before the count (the fork's).
+        let ups = names.upgraders(x, (i32::from(it.cat), i32::from(it.id)));
+        for (k, &member) in ups.iter().enumerate() {
+            let Some(slot) = (0..3).find(|&i| x.world.party[i].as_ref().is_some_and(|c| i32::from(c.id) == member)) else {
+                continue;
+            };
+            let f = &mut m.faces[slot];
+            f.set_rgb_u32(0x8080_8080);
+            f.set_alpha(m.kanji_alpha);
+            f.dx = 262.0 + 20.0 * k as f32;
+            f.dy = from_int(y) + 1.0;
+            f.su = 96;
+            f.sv = 96;
+            f.sx = 18.0;
+            f.sy = 18.0;
+            f.make_packet(0);
+        }
         row += 1;
         if row >= 8 {
             m.setting_text[kanji] = std::mem::take(&mut buf);

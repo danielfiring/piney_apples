@@ -50,6 +50,24 @@ impl Names {
         Names { menu: menu.into(), member, worn, wearers, bag }
     }
 
+    /// Not upstream's: the members `(cat, id)` is an upgrade for, by the
+    /// upgrade hints rule's own measure and settings, empty when it is off
+    /// or when a list would not colour the piece. The inventory draws
+    /// their faces beside it; measuring with the rule's own `upgrades_for`
+    /// the faces and the colours can never disagree.
+    pub fn upgraders(&self, x: &Ctx, (cat, id): (i32, i32)) -> Vec<i32> {
+        use piney_rules::bundled::upgrade_hints::{MANIFEST, upgrades_for};
+        let config = x.save.rules.config();
+        if id < 0 || !config.is_on(&MANIFEST) {
+            return Vec::new();
+        }
+        if self.member.is_none() && config.setting(&MANIFEST, "lists") == Some(piney_rules::Value::Bool(false)) {
+            return Vec::new();
+        }
+        let by_stats = config.setting(&MANIFEST, "by") == Some(piney_rules::Value::Word("stats".to_string()));
+        upgrades_for(by_stats, &self.wearers, &item(x, cat, id))
+    }
+
     /// The colour to write `(cat, id)` in: a rule's, or the list's own,
     /// which is row `own` of `ccSpriteColorTable`.
     pub fn colour(&self, x: &mut Ctx, (cat, id): (i32, i32), own: usize) -> [u8; 3] {
