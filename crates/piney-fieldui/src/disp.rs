@@ -226,12 +226,17 @@ pub fn disp(m: &mut MenuCtrl, x: &mut Ctx) {
     set_type(&mut m.win, 1);
     // Not the game's: the HUD scale's anchors, by what each part draws.
     set_anchor(m, Anchor::NONE);
+    // Not the game's, nor upstream's: an open menu's windows and texts
+    // shrink about the screen's centre with the HUD scale, as the HUD's
+    // own parts do about their corners (the fork's).
+    set_anchor(m, Anchor::CENTRE);
     if m.exception_disp != 0 {
         crate::menus::exception_disp(m, x);
     }
     if m.alpha != 0 {
         list_window(m, x, menu_idx, target.as_ref());
     }
+    set_anchor(m, Anchor::NONE);
     // The dim.
     fade(&mut m.bg_status, &mut m.bg_alpha, 15, 104);
     if m.bg_alpha != 0 {
