@@ -430,6 +430,7 @@ pub fn item_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
         for s in [&mut m.setting[kanji], &mut m.item_icon, &mut m.font] {
             s.rgb = rgb;
         }
+        let right = 39 + i32::from(m.lists[i].x) * 14;
         let y = (row + (kanji as i32) * 8) * 20 + 112;
         m.item_icon.dx = 51.0;
         m.item_icon.dy = from_int(y - crate::menus::shop::icon_up(x));
@@ -447,7 +448,10 @@ pub fn item_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
             let gp = x.texts.gp.clone();
             m.font.make_str(&gp);
         } else {
-            m.font.dx = 280.0;
+            // Not the game's: window-relative, so the count ends flush
+            // inside the window's right edge whatever its width (the
+            // game's own 235 is 263 - 28 for the Items window).
+            m.font.dx = (right - 28) as f32;
             make_num(&mut m.font, 2, i32::from(it.num));
         }
         // Not the game's, nor upstream's: the faces of the members the
@@ -460,16 +464,12 @@ pub fn item_menu_disp(m: &mut MenuCtrl, x: &mut Ctx) {
             let f = &mut m.faces[slot];
             f.set_rgb_u32(0x8080_8080);
             f.set_alpha(m.kanji_alpha);
-            f.dx = if m.menu == 51 {
-                262.0 + 20.0 * k as f32
-            } else {
-                258.0 - 12.0 * (ups.len() - 1 - k) as f32
-            };
-            f.dy = from_int(y) + 1.0;
+            f.dx = (right - 48) as f32 - 11.0 * (ups.len() - 1 - k) as f32;
+            f.dy = from_int(y) + 2.0;
             f.su = 96;
             f.sv = 96;
-            f.sx = 18.0;
-            f.sy = 18.0;
+            f.sx = 16.0;
+            f.sy = 16.0;
             f.make_packet(0);
         }
         row += 1;
