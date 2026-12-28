@@ -270,7 +270,10 @@ pub fn disp(m: &mut MenuCtrl, x: &mut Ctx) {
         set_anchor(m, if m.alpha == 0 { Anchor::TOP_LEFT } else { Anchor::NONE });
         target_window(m, x, t);
     }
-    set_anchor(m, Anchor::BOTTOM_CENTRE);
+    // Not the game's, nor upstream's: centred in play, but back to the
+    // corner over an open menu, which was laid out for them there (the
+    // fork's, like the centring itself).
+    set_anchor(m, if m.alpha == 0 { Anchor::BOTTOM_CENTRE } else { Anchor::BOTTOM_LEFT });
     panels(m, x);
     set_anchor(m, Anchor::NONE);
     if !x.world.game_over {
@@ -1082,7 +1085,7 @@ fn panels(m: &mut MenuCtrl, x: &mut Ctx) {
     // members fill - one panel whole, two divided, three as the game has
     // them - the margin left of the first the width the rest would take.
     let members = x.world.party.iter().filter(|p| p.is_some()).count() as i32;
-    let strip_x = (512 - 170 * members) / 2;
+    let strip_x = if m.alpha == 0 { (512 - 170 * members) / 2 } else { 0 };
     let mut slot = 0;
     for i in 0..3usize {
         let Some(c) = x.world.party[i].clone() else { continue };
